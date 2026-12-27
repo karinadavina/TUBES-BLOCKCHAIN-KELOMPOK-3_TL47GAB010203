@@ -1,0 +1,20 @@
+{
+  "name": "damakara-material-trace",
+  "version": "1.0.0",
+  "description": "Chaincode Hyperledger Fabric untuk pemantauan sisa aksesoris pada vendor produksi Dama Kara",
+  "main": "index.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "fabric-chaincode-node start",
+    "test": "node --test test/local-test.js",
+    "demo": "node test/local-demo.js",
+    "evidence": "node test/export-evidence.js && node test/diagnostic-evidence.js"
+  },
+  "license": "Apache-2.0",
+  "dependencies": {
+    "fabric-contract-api": "~2.5.0",
+    "fabric-shim": "~2.5.0"
+  }
+}

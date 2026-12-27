@@ -1,0 +1,315 @@
+{
+  "A": {
+    "log": [
+      {
+        "no": 1,
+        "aktor": "Dama Kara",
+        "fungsi": "createAllocation",
+        "read": false,
+        "masukan": "ALC-HB-001, ORD-001, VND01, HOOK_BAR, 639, ",
+        "hasil": "SAH",
+        "respons": "",
+        "status": "DIALOKASIKAN",
+        "riwayat": 1
+      },
+      {
+        "no": 2,
+        "aktor": "Dama Kara",
+        "fungsi": "recordShipment",
+        "read": false,
+        "masukan": "ALC-HB-001, 600, ",
+        "hasil": "SAH",
+        "respons": "",
+        "status": "DIKIRIM",
+        "riwayat": 2
+      },
+      {
+        "no": 3,
+        "aktor": "Vendor 1",
+        "fungsi": "confirmReceipt",
+        "read": false,
+        "masukan": "ALC-HB-001, 600",
+        "hasil": "SAH",
+        "respons": "",
+        "status": "DITERIMA",
+        "riwayat": 3
+      },
+      {
+        "no": 4,
+        "aktor": "Vendor 2",
+        "fungsi": "queryAllocation",
+        "read": true,
+        "masukan": "ALC-HB-001",
+        "hasil": "DITOLAK",
+        "respons": "[BR1] Vendor VND02 tidak berhak membaca alokasi milik VND01",
+        "status": "DITERIMA",
+        "riwayat": 3
+      },
+      {
+        "no": 5,
+        "aktor": "Vendor 1",
+        "fungsi": "recordUsage",
+        "read": false,
+        "masukan": "ALC-HB-001, 550",
+        "hasil": "SAH",
+        "respons": "",
+        "status": "DIGUNAKAN",
+        "riwayat": 4
+      },
+      {
+        "no": 6,
+        "aktor": "Vendor 1",
+        "fungsi": "reportRemaining",
+        "read": false,
+        "masukan": "ALC-HB-001, 50",
+        "hasil": "SAH",
+        "respons": "",
+        "status": "SISA_DILAPORKAN",
+        "riwayat": 5
+      },
+      {
+        "no": 7,
+        "aktor": "Dama Kara",
+        "fungsi": "verifyReconciliation",
+        "read": false,
+        "masukan": "ALC-HB-001",
+        "hasil": "SAH",
+        "respons": "",
+        "status": "TERVERIFIKASI",
+        "riwayat": 6
+      },
+      {
+        "no": 8,
+        "aktor": "Dama Kara",
+        "fungsi": "recordReturn",
+        "read": false,
+        "masukan": "ALC-HB-001, 51, ",
+        "hasil": "DITOLAK",
+        "respons": "[BR6] Jumlah kembali harus positif dan tidak melebihi sisa belum dikembalikan",
+        "status": "TERVERIFIKASI",
+        "riwayat": 6
+      },
+      {
+        "no": 9,
+        "aktor": "Dama Kara",
+        "fungsi": "recordReturn",
+        "read": false,
+        "masukan": "ALC-HB-001, 50, ",
+        "hasil": "SAH",
+        "respons": "",
+        "status": "SELESAI",
+        "riwayat": 7
+      }
+    ],
+    "ringkasan": {
+      "idAlokasi": "ALC-HB-001",
+      "qtyBOM": 639,
+      "qtyDikirim": 600,
+      "qtyDiterima": 600,
+      "qtyDigunakan": 550,
+      "sisaTerverifikasi": 50,
+      "qtyDikembalikan": 50,
+      "selisihAkhir": 0,
+      "kewajibanTersisa": 0,
+      "statusAkhir": "SELESAI",
+      "perubahanStateSah": 7,
+      "percobaanDitolak": 2,
+      "catatanRiwayat": 7
+    }
+  },
+  "B": {
+    "log": [
+      {
+        "no": 1,
+        "aktor": "Dama Kara",
+        "fungsi": "createAllocation",
+        "read": false,
+        "masukan": "ALC-KC-002, ORD-002, VND02, KANCING, 100, ",
+        "hasil": "SAH",
+        "respons": "",
+        "status": "DIALOKASIKAN",
+        "riwayat": 1
+      },
+      {
+        "no": 2,
+        "aktor": "Dama Kara",
+        "fungsi": "recordShipment",
+        "read": false,
+        "masukan": "ALC-KC-002, 80, ",
+        "hasil": "SAH",
+        "respons": "",
+        "status": "DIKIRIM",
+        "riwayat": 2
+      },
+      {
+        "no": 3,
+        "aktor": "Vendor 2",
+        "fungsi": "confirmReceipt",
+        "read": false,
+        "masukan": "ALC-KC-002, 80",
+        "hasil": "SAH",
+        "respons": "",
+        "status": "DITERIMA",
+        "riwayat": 3
+      },
+      {
+        "no": 4,
+        "aktor": "Vendor 2",
+        "fungsi": "recordUsage",
+        "read": false,
+        "masukan": "ALC-KC-002, 80",
+        "hasil": "SAH",
+        "respons": "",
+        "status": "DIGUNAKAN",
+        "riwayat": 4
+      },
+      {
+        "no": 5,
+        "aktor": "Dama Kara",
+        "fungsi": "recordShipment",
+        "read": false,
+        "masukan": "ALC-KC-002, 20, ",
+        "hasil": "DITOLAK",
+        "respons": "[BR4] pengiriman tambahan memerlukan permintaan tambahan yang valid",
+        "status": "DIGUNAKAN",
+        "riwayat": 4
+      },
+      {
+        "no": 6,
+        "aktor": "Vendor 2",
+        "fungsi": "requestAdditional",
+        "read": false,
+        "masukan": "ALC-KC-002, 20, Stok kancing di vendor kurang",
+        "hasil": "SAH",
+        "respons": "",
+        "status": "DIGUNAKAN",
+        "riwayat": 5
+      },
+      {
+        "no": 7,
+        "aktor": "Dama Kara",
+        "fungsi": "recordShipment",
+        "read": false,
+        "masukan": "ALC-KC-002, 20, ",
+        "hasil": "SAH",
+        "respons": "",
+        "status": "DIKIRIM",
+        "riwayat": 6
+      },
+      {
+        "no": 8,
+        "aktor": "Vendor 2",
+        "fungsi": "confirmReceipt",
+        "read": false,
+        "masukan": "ALC-KC-002, 100",
+        "hasil": "SAH",
+        "respons": "",
+        "status": "DITERIMA",
+        "riwayat": 7
+      },
+      {
+        "no": 9,
+        "aktor": "Vendor 2",
+        "fungsi": "recordUsage",
+        "read": false,
+        "masukan": "ALC-KC-002, 90",
+        "hasil": "SAH",
+        "respons": "",
+        "status": "DIGUNAKAN",
+        "riwayat": 8
+      },
+      {
+        "no": 10,
+        "aktor": "Vendor 2",
+        "fungsi": "reportRemaining",
+        "read": false,
+        "masukan": "ALC-KC-002, 8",
+        "hasil": "SAH",
+        "respons": "",
+        "status": "SISA_DILAPORKAN",
+        "riwayat": 9
+      },
+      {
+        "no": 11,
+        "aktor": "Dama Kara",
+        "fungsi": "verifyReconciliation",
+        "read": false,
+        "masukan": "ALC-KC-002",
+        "hasil": "SAH",
+        "respons": "",
+        "status": "SELISIH",
+        "riwayat": 10
+      },
+      {
+        "no": 12,
+        "aktor": "Dama Kara",
+        "fungsi": "recordReturn",
+        "read": false,
+        "masukan": "ALC-KC-002, 4, ",
+        "hasil": "DITOLAK",
+        "respons": "[BR3] recordReturn tidak dapat dijalankan pada status SELISIH (diizinkan: TERVERIFIKASI)",
+        "status": "SELISIH",
+        "riwayat": 10
+      },
+      {
+        "no": 13,
+        "aktor": "Vendor 2",
+        "fungsi": "reportRemaining",
+        "read": false,
+        "masukan": "ALC-KC-002, 10",
+        "hasil": "SAH",
+        "respons": "",
+        "status": "SISA_DILAPORKAN",
+        "riwayat": 11
+      },
+      {
+        "no": 14,
+        "aktor": "Dama Kara",
+        "fungsi": "verifyReconciliation",
+        "read": false,
+        "masukan": "ALC-KC-002",
+        "hasil": "SAH",
+        "respons": "",
+        "status": "TERVERIFIKASI",
+        "riwayat": 12
+      },
+      {
+        "no": 15,
+        "aktor": "Dama Kara",
+        "fungsi": "recordReturn",
+        "read": false,
+        "masukan": "ALC-KC-002, 4, ",
+        "hasil": "SAH",
+        "respons": "",
+        "status": "TERVERIFIKASI",
+        "riwayat": 13
+      },
+      {
+        "no": 16,
+        "aktor": "Dama Kara",
+        "fungsi": "recordReturn",
+        "read": false,
+        "masukan": "ALC-KC-002, 6, ",
+        "hasil": "SAH",
+        "respons": "",
+        "status": "SELESAI",
+        "riwayat": 14
+      }
+    ],
+    "ringkasan": {
+      "idAlokasi": "ALC-KC-002",
+      "qtyBOM": 100,
+      "qtyDikirim": 100,
+      "qtyDiterima": 100,
+      "qtyDigunakan": 90,
+      "sisaTerverifikasi": 10,
+      "qtyDikembalikan": 10,
+      "selisihAkhir": 0,
+      "kewajibanTersisa": 0,
+      "statusAkhir": "SELESAI",
+      "perubahanStateSah": 14,
+      "percobaanDitolak": 2,
+      "catatanRiwayat": 14
+    }
+  }
+}

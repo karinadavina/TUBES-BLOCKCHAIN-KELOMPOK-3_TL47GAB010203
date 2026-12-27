@@ -1,0 +1,152 @@
+[
+  {
+    "id": "D01",
+    "aturan": "BR1",
+    "masukan": "Vendor 2 membaca alokasi Vendor 1",
+    "harapan": "DITOLAK [BR1]",
+    "aktual": "[BR1] Vendor VND02 tidak berhak membaca alokasi milik VND01",
+    "riwayatSebelum": 2,
+    "riwayatSesudah": 2,
+    "sesuai": true
+  },
+  {
+    "id": "D02",
+    "aturan": "BR1",
+    "masukan": "Identitas vendor tanpa atribut vendorId membaca alokasi",
+    "harapan": "DITOLAK [BR1]",
+    "aktual": "[BR1] Identitas vendor tidak memiliki vendorId valid",
+    "riwayatSebelum": 2,
+    "riwayatSesudah": 2,
+    "sesuai": true
+  },
+  {
+    "id": "D03",
+    "aturan": "BR2",
+    "masukan": "Vendor 1 menerima 601 dari 600 pcs dikirim",
+    "harapan": "DITOLAK [BR2]",
+    "aktual": "[BR2] qtyDiterima (601) melebihi qtyDikirim (600)",
+    "riwayatSebelum": 2,
+    "riwayatSesudah": 2,
+    "sesuai": true
+  },
+  {
+    "id": "D04",
+    "aturan": "BR2",
+    "masukan": "Vendor 1 mencatat penggunaan 601 dari 600 pcs diterima",
+    "harapan": "DITOLAK [BR2]",
+    "aktual": "[BR2] qtyDigunakan (601) melebihi qtyDiterima (600)",
+    "riwayatSebelum": 3,
+    "riwayatSesudah": 3,
+    "sesuai": true
+  },
+  {
+    "id": "D05",
+    "aturan": "BR3",
+    "masukan": "Konfirmasi penerimaan sebelum ada pengiriman",
+    "harapan": "DITOLAK [BR3]",
+    "aktual": "[BR3] confirmReceipt tidak dapat dijalankan pada status DIALOKASIKAN (diizinkan: DIKIRIM)",
+    "riwayatSebelum": 1,
+    "riwayatSesudah": 1,
+    "sesuai": true
+  },
+  {
+    "id": "D06",
+    "aturan": "BR3",
+    "masukan": "Konfirmasi penerimaan untuk kedua kali",
+    "harapan": "DITOLAK [BR3]",
+    "aktual": "[BR3] confirmReceipt tidak dapat dijalankan pada status DITERIMA (diizinkan: DIKIRIM)",
+    "riwayatSebelum": 3,
+    "riwayatSesudah": 3,
+    "sesuai": true
+  },
+  {
+    "id": "D07",
+    "aturan": "BR4",
+    "masukan": "Pengiriman tambahan 20 pcs tanpa permintaan",
+    "harapan": "DITOLAK [BR4]",
+    "aktual": "[BR4] pengiriman tambahan memerlukan permintaan tambahan yang valid",
+    "riwayatSebelum": 4,
+    "riwayatSesudah": 4,
+    "sesuai": true
+  },
+  {
+    "id": "D08",
+    "aturan": "BR4",
+    "masukan": "Permintaan tambahan 40 pcs (batas 39 pcs)",
+    "harapan": "DITOLAK [BR4]",
+    "aktual": "[BR4] qty (40) melebihi kekurangan terhadap BOM (39)",
+    "riwayatSebelum": 4,
+    "riwayatSesudah": 4,
+    "sesuai": true
+  },
+  {
+    "id": "D09",
+    "aturan": "BR4",
+    "masukan": "Permintaan tambahan 39 pcs (sesuai batas)",
+    "harapan": "SAH",
+    "aktual": "SAH",
+    "riwayatSebelum": 4,
+    "riwayatSesudah": 5,
+    "sesuai": true
+  },
+  {
+    "id": "D10",
+    "aturan": "BR5",
+    "masukan": "Verifikasi 600 - 550 - 40 = 10 pcs",
+    "harapan": "SAH",
+    "aktual": "SAH; status SELISIH, selisih 10 pcs",
+    "riwayatSebelum": 5,
+    "riwayatSesudah": 6,
+    "sesuai": true
+  },
+  {
+    "id": "D11",
+    "aturan": "BR6",
+    "masukan": "Pengembalian 51 pcs dari sisa 50 pcs",
+    "harapan": "DITOLAK [BR6]",
+    "aktual": "[BR6] Jumlah kembali harus positif dan tidak melebihi sisa belum dikembalikan",
+    "riwayatSebelum": 6,
+    "riwayatSesudah": 6,
+    "sesuai": true
+  },
+  {
+    "id": "D12",
+    "aturan": "BR6",
+    "masukan": "Pengembalian 20 pcs (sebagian)",
+    "harapan": "SAH",
+    "aktual": "SAH; status tetap TERVERIFIKASI",
+    "riwayatSebelum": 6,
+    "riwayatSesudah": 7,
+    "sesuai": true
+  },
+  {
+    "id": "D13",
+    "aturan": "BR7",
+    "masukan": "Pengiriman bernilai negatif (-5)",
+    "harapan": "DITOLAK [BR7]",
+    "aktual": "[BR7] qtyDikirim harus bilangan bulat tidak negatif",
+    "riwayatSebelum": 1,
+    "riwayatSesudah": 1,
+    "sesuai": true
+  },
+  {
+    "id": "D14",
+    "aturan": "BR7",
+    "masukan": "Penerimaan desimal (1.5)",
+    "harapan": "DITOLAK [BR7]",
+    "aktual": "[BR7] qtyDiterima harus bilangan bulat tidak negatif",
+    "riwayatSebelum": 2,
+    "riwayatSesudah": 2,
+    "sesuai": true
+  },
+  {
+    "id": "D15",
+    "aturan": "INTEGRITAS",
+    "masukan": "Pembuatan ulang ID alokasi yang sudah ada",
+    "harapan": "DITOLAK [INTEGRITAS]",
+    "aktual": "[INTEGRITAS] allocationId ALC-D6 sudah digunakan",
+    "riwayatSebelum": 1,
+    "riwayatSesudah": 1,
+    "sesuai": true
+  }
+]
